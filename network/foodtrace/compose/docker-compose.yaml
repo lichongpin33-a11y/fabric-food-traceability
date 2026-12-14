@@ -1,0 +1,224 @@
+volumes:
+  orderer.foodtrace.com:
+  peer0.supplier.foodtrace.com:
+  peer0.processor.foodtrace.com:
+  peer0.logistics.foodtrace.com:
+  peer0.retailer.foodtrace.com:
+
+networks:
+  foodtrace:
+    name: foodtrace
+
+services:
+  orderer.foodtrace.com:
+    container_name: orderer.foodtrace.com
+    image: hyperledger/fabric-orderer:2.5
+    labels:
+      service: hyperledger-fabric
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=7050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+      - ORDERER_ADMIN_TLS_ENABLED=true
+      - ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7053
+      - ORDERER_OPERATIONS_LISTENADDRESS=orderer.foodtrace.com:9443
+      - ORDERER_METRICS_PROVIDER=prometheus
+    working_dir: /root
+    command: orderer
+    volumes:
+      - ../organizations/ordererOrganizations/foodtrace.com/orderers/orderer.foodtrace.com/msp:/var/hyperledger/orderer/msp
+      - ../organizations/ordererOrganizations/foodtrace.com/orderers/orderer.foodtrace.com/tls:/var/hyperledger/orderer/tls
+      - orderer.foodtrace.com:/var/hyperledger/production/orderer
+    ports:
+      - 7050:7050
+      - 7053:7053
+      - 9443:9443
+    networks:
+      - foodtrace
+
+  peer0.supplier.foodtrace.com:
+    container_name: peer0.supplier.foodtrace.com
+    image: hyperledger/fabric-peer:2.5
+    labels:
+      service: hyperledger-fabric
+    environment: &peer-environment
+      - FABRIC_CFG_PATH=/etc/hyperledger/peercfg
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=peer0.supplier.foodtrace.com
+      - CORE_PEER_ADDRESS=peer0.supplier.foodtrace.com:7051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.supplier.foodtrace.com:7052
+      - CORE_PEER_LOCALMSPID=SupplierMSP
+      - CORE_OPERATIONS_LISTENADDRESS=peer0.supplier.foodtrace.com:9444
+      - CHAINCODE_AS_A_SERVICE_BUILDER_CONFIG={"peername":"peer0supplier"}
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=foodtrace
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:7051
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:7052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.supplier.foodtrace.com:7051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.supplier.foodtrace.com:7051
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+      - CORE_METRICS_PROVIDER=prometheus
+    volumes:
+      - ./peercfg:/etc/hyperledger/peercfg
+      - ./../organizations/peerOrganizations/supplier.foodtrace.com/peers/peer0.supplier.foodtrace.com:/etc/hyperledger/fabric
+      - peer0.supplier.foodtrace.com:/var/hyperledger/production
+      - /var/run/docker.sock:/host/var/run/docker.sock
+    working_dir: /root
+    command: peer node start
+    ports:
+      - 7051:7051
+      - 9444:9444
+    extra_hosts:
+      - "peer0.supplier.foodtrace.com:127.0.0.1"
+    networks:
+      - foodtrace
+
+  peer0.processor.foodtrace.com:
+    container_name: peer0.processor.foodtrace.com
+    image: hyperledger/fabric-peer:2.5
+    labels:
+      service: hyperledger-fabric
+    environment:
+      - FABRIC_CFG_PATH=/etc/hyperledger/peercfg
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=peer0.processor.foodtrace.com
+      - CORE_PEER_ADDRESS=peer0.processor.foodtrace.com:9051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.processor.foodtrace.com:9052
+      - CORE_PEER_LOCALMSPID=ProcessorMSP
+      - CORE_OPERATIONS_LISTENADDRESS=peer0.processor.foodtrace.com:9445
+      - CHAINCODE_AS_A_SERVICE_BUILDER_CONFIG={"peername":"peer0processor"}
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=foodtrace
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:9051
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:9052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.processor.foodtrace.com:9051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.processor.foodtrace.com:9051
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+      - CORE_METRICS_PROVIDER=prometheus
+    volumes:
+      - ./peercfg:/etc/hyperledger/peercfg
+      - ./../organizations/peerOrganizations/processor.foodtrace.com/peers/peer0.processor.foodtrace.com:/etc/hyperledger/fabric
+      - peer0.processor.foodtrace.com:/var/hyperledger/production
+      - /var/run/docker.sock:/host/var/run/docker.sock
+    working_dir: /root
+    command: peer node start
+    ports:
+      - 9051:9051
+      - 9445:9445
+    extra_hosts:
+      - "peer0.processor.foodtrace.com:127.0.0.1"
+    networks:
+      - foodtrace
+
+  peer0.logistics.foodtrace.com:
+    container_name: peer0.logistics.foodtrace.com
+    image: hyperledger/fabric-peer:2.5
+    labels:
+      service: hyperledger-fabric
+    environment:
+      - FABRIC_CFG_PATH=/etc/hyperledger/peercfg
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=peer0.logistics.foodtrace.com
+      - CORE_PEER_ADDRESS=peer0.logistics.foodtrace.com:10051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.logistics.foodtrace.com:10052
+      - CORE_PEER_LOCALMSPID=LogisticsMSP
+      - CORE_OPERATIONS_LISTENADDRESS=peer0.logistics.foodtrace.com:9446
+      - CHAINCODE_AS_A_SERVICE_BUILDER_CONFIG={"peername":"peer0logistics"}
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=foodtrace
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:10051
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:10052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.logistics.foodtrace.com:10051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.logistics.foodtrace.com:10051
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+      - CORE_METRICS_PROVIDER=prometheus
+    volumes:
+      - ./peercfg:/etc/hyperledger/peercfg
+      - ./../organizations/peerOrganizations/logistics.foodtrace.com/peers/peer0.logistics.foodtrace.com:/etc/hyperledger/fabric
+      - peer0.logistics.foodtrace.com:/var/hyperledger/production
+      - /var/run/docker.sock:/host/var/run/docker.sock
+    working_dir: /root
+    command: peer node start
+    ports:
+      - 10051:10051
+      - 9446:9446
+    extra_hosts:
+      - "peer0.logistics.foodtrace.com:127.0.0.1"
+    networks:
+      - foodtrace
+
+  peer0.retailer.foodtrace.com:
+    container_name: peer0.retailer.foodtrace.com
+    image: hyperledger/fabric-peer:2.5
+    labels:
+      service: hyperledger-fabric
+    environment:
+      - FABRIC_CFG_PATH=/etc/hyperledger/peercfg
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=peer0.retailer.foodtrace.com
+      - CORE_PEER_ADDRESS=peer0.retailer.foodtrace.com:11051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.retailer.foodtrace.com:11052
+      - CORE_PEER_LOCALMSPID=RetailerMSP
+      - CORE_OPERATIONS_LISTENADDRESS=peer0.retailer.foodtrace.com:9447
+      - CHAINCODE_AS_A_SERVICE_BUILDER_CONFIG={"peername":"peer0retailer"}
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=foodtrace
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:11051
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:11052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.retailer.foodtrace.com:11051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.retailer.foodtrace.com:11051
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+      - CORE_METRICS_PROVIDER=prometheus
+    volumes:
+      - ./peercfg:/etc/hyperledger/peercfg
+      - ./../organizations/peerOrganizations/retailer.foodtrace.com/peers/peer0.retailer.foodtrace.com:/etc/hyperledger/fabric
+      - peer0.retailer.foodtrace.com:/var/hyperledger/production
+      - /var/run/docker.sock:/host/var/run/docker.sock
+    working_dir: /root
+    command: peer node start
+    ports:
+      - 11051:11051
+      - 9447:9447
+    extra_hosts:
+      - "peer0.retailer.foodtrace.com:127.0.0.1"
+    networks:
+      - foodtrace

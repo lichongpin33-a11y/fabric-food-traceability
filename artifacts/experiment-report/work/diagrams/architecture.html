@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: 1400px 830px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1400px; height: 830px; overflow: hidden; background: #f8f7f3; color: #17231d; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .canvas { width: 100%; height: 100%; padding: 46px 64px 42px; position: relative; }
+  h1 { margin: 0 0 8px; font-family: "SimSun", "Songti SC", serif; font-size: 31px; font-weight: 600; letter-spacing: 1px; }
+  .sub { margin: 0 0 30px; color: #6d776f; font-size: 14px; }
+  .layer { position: relative; margin: 0 auto 22px; border: 1px solid #d5d8d1; background: #fff; border-radius: 12px; padding: 16px 22px; text-align: center; }
+  .layer strong { display: block; font-size: 17px; margin-bottom: 4px; }
+  .layer span { color: #6d776f; font-size: 12px; }
+  .browser { width: 820px; }
+  .api { width: 790px; border-left: 5px solid #b28a50; }
+  .gateway { width: 760px; border-left: 5px solid #b28a50; }
+  .orgs { display: flex; gap: 14px; width: 1170px; margin: 0 auto 22px; justify-content: center; }
+  .org { width: 270px; padding: 15px 16px; border: 1px solid #cdd3cb; border-top: 4px solid #255943; background: #fff; border-radius: 10px; text-align: center; }
+  .org b { display: block; font-size: 15px; }
+  .org small { display: block; margin-top: 5px; color: #737c75; font-size: 11px; }
+  .fabric { width: 1170px; background: #173b2e; border-color: #173b2e; color: #fff; }
+  .fabric span { color: rgba(255,255,255,.7); }
+  .orderer { position: absolute; right: 70px; top: 374px; width: 160px; padding: 18px 12px; border-radius: 10px; border: 1px dashed #b28a50; background: #fffaf0; text-align: center; font-size: 12px; }
+  .orderer b { display: block; font-size: 14px; margin-bottom: 5px; }
+  .arrow { height: 22px; text-align: center; color: #9a8158; font-size: 19px; line-height: 22px; }
+  .labels { position: absolute; left: 55px; top: 340px; display: grid; gap: 10px; }
+  .label { padding: 6px 9px; border-radius: 6px; background: #eef2ed; color: #3d5748; font-size: 11px; }
+  .foot { position: absolute; left: 64px; bottom: 25px; color: #7d857f; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>系统总体架构</h1>
+  <p class="sub">浏览器、应用服务、Fabric Gateway、四组织 Peer 与通道账本之间的调用关系</p>
+
+  <div class="layer browser">
+    <strong>消费者 / 四类企业浏览器</strong>
+    <span>企业登录、批次操作、二维码下载、扫码溯源与响应式页面</span>
+  </div>
+  <div class="arrow">↓ HTTPS + JSON + JWT</div>
+  <div class="layer api">
+    <strong>Node.js + TypeScript + Express API</strong>
+    <span>认证鉴权、参数校验、业务编排、公开字段脱敏、二维码生成</span>
+  </div>
+  <div class="arrow">↓ Fabric Gateway SDK + 组织证书</div>
+  <div class="layer gateway">
+    <strong>四组织 Gateway 连接池</strong>
+    <span>Supplier / Processor / Logistics / Retailer 分别使用 User1 身份</span>
+  </div>
+  <div class="arrow">↓ Proposal / Endorsement</div>
+  <div class="orgs">
+    <div class="org"><b>供应商 Peer</b><small>SupplierMSP · 7051</small></div>
+    <div class="org"><b>加工厂 Peer</b><small>ProcessorMSP · 9051</small></div>
+    <div class="org"><b>物流商 Peer</b><small>LogisticsMSP · 10051</small></div>
+    <div class="org"><b>零售商 Peer</b><small>RetailerMSP · 11051</small></div>
+  </div>
+  <div class="arrow">↓ 3/4 背书后提交排序</div>
+  <div class="layer fabric">
+    <strong>foodtracechannel · foodtrace 链码 1.3</strong>
+    <span>批次、单品、事件和二维码令牌索引；世界状态与哈希链</span>
+  </div>
+  <div class="orderer"><b>Raft Orderer</b>交易排序<br>区块生成</div>
+  <div class="labels">
+    <span class="label">JWT 决定业务角色</span>
+    <span class="label">证书决定 Fabric 身份</span>
+    <span class="label">链码再次执行角色校验</span>
+  </div>
+  <div class="foot">图中每个企业 Peer 都是独立组织节点，账本由四组织共同维护。</div>
+</div>
+</body>
+</html>

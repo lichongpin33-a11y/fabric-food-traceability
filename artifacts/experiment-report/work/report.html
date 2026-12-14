@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+  <meta charset="utf-8">
+  <meta name="ProgId" content="Word.Document">
+  <meta name="Generator" content="Microsoft Word 14">
+  <title>基于 Hyperledger Fabric 的高端食品全流程溯源系统</title>
+  <style>
+    html {
+      background: #e8e6e1;
+    }
+    @page {
+      size: 21cm 29.7cm;
+      margin: 2.5cm 2.4cm 2.4cm 2.7cm;
+      mso-page-orientation: portrait;
+      mso-header-margin: 1.5cm;
+      mso-footer-margin: 1.5cm;
+    }
+    body {
+      box-sizing: border-box;
+      width: 21cm;
+      min-height: 29.7cm;
+      margin: 16px auto;
+      padding: 2.5cm 2.4cm 2.4cm 2.7cm;
+      color: #000;
+      font-family: "宋体", SimSun, serif;
+      font-size: 11pt;
+      line-height: 1.65;
+      text-align: justify;
+      background: #fff;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
+    }
+    p {
+      margin: 0 0 8pt;
+      text-indent: 2em;
+    }
+    h1, h2, h3 {
+      color: #000;
+      font-family: "黑体", SimHei, sans-serif;
+      page-break-after: avoid;
+    }
+    h1.chapter {
+      margin: 0 0 15pt;
+      padding: 0;
+      border: 0;
+      font-size: 17pt;
+      font-weight: bold;
+      text-align: left;
+      page-break-before: always;
+    }
+    h1.chapter.first {
+      page-break-before: auto;
+    }
+    h2 {
+      margin: 15pt 0 7pt;
+      font-size: 13.5pt;
+      font-weight: bold;
+    }
+    h3 {
+      margin: 11pt 0 5pt;
+      font-size: 11.5pt;
+      font-weight: bold;
+    }
+    .cover {
+      min-height: 24cm;
+      text-align: center;
+      page-break-after: always;
+    }
+    .cover-spacer { height: 1.3cm; }
+    .cover-course {
+      margin: 0;
+      color: #000;
+      font-family: "黑体", SimHei, sans-serif;
+      font-size: 18pt;
+      letter-spacing: 0.25em;
+      text-indent: 0;
+    }
+    .cover-type {
+      margin: 0.5cm 0 0;
+      color: #000;
+      font-size: 24pt;
+      font-family: "黑体", SimHei, sans-serif;
+      letter-spacing: 0.32em;
+      text-indent: 0;
+    }
+    .cover-title {
+      width: 86%;
+      margin: 2.3cm auto 2.2cm;
+      color: #000;
+      font-family: "黑体", SimHei, sans-serif;
+      font-size: 23pt;
+      font-weight: bold;
+      line-height: 1.55;
+    }
+    .cover-meta {
+      width: 74%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+    .cover-meta td {
+      padding: 7pt 6pt;
+      border: 0;
+      text-align: left;
+    }
+    .cover-meta .label {
+      width: 28%;
+      font-family: "黑体", SimHei, sans-serif;
+      text-align: right;
+    }
+    .cover-meta .value {
+      width: 72%;
+      border-bottom: 0.75pt solid #000;
+      text-align: center;
+    }
+    .cover-date {
+      margin-top: 2cm;
+      font-size: 12pt;
+      text-indent: 0;
+      text-align: center;
+    }
+    .abstract-title, .toc-title {
+      margin: 0 0 18pt;
+      color: #000;
+      font-family: "黑体", SimHei, sans-serif;
+      font-size: 17pt;
+      font-weight: bold;
+      text-align: center;
+      text-indent: 0;
+      letter-spacing: 0.15em;
+    }
+    .keywords {
+      margin-top: 12pt;
+      text-indent: 0;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    .toc-placeholder {
+      min-height: 12cm;
+      color: #777;
+      text-align: center;
+      text-indent: 0;
+    }
+    table {
+      width: 100%;
+      margin: 7pt 0 11pt;
+      border-collapse: collapse;
+      color: #000;
+      font-family: "宋体", SimSun, serif;
+      font-size: 9.5pt;
+      line-height: 1.35;
+      page-break-inside: avoid;
+    }
+    th, td {
+      padding: 5pt 6pt;
+      border: 0.75pt solid #b7b7b7;
+      vertical-align: middle;
+    }
+    th {
+      color: #fff;
+      background: #173b2e;
+      font-family: "黑体", SimHei, sans-serif;
+      font-weight: bold;
+      text-align: center;
+    }
+    td.center { text-align: center; }
+    td.code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.5pt;
+      line-height: 1.35;
+    }
+    .caption {
+      margin: 3pt 0 12pt;
+      font-size: 9pt;
+      color: #000;
+      text-align: center;
+      text-indent: 0;
+    }
+    .figure {
+      margin: 8pt 0 3pt;
+      text-align: center;
+      text-indent: 0;
+      page-break-inside: avoid;
+    }
+    .figure img {
+      max-width: 100%;
+      height: auto;
+    }
+    .architecture { width: 100%; }
+    .sequence { width: 100%; }
+    .screenshot { width: 94%; }
+    .qr-shot { width: 72%; }
+    .note {
+      margin: 9pt 0;
+      padding: 8pt 11pt;
+      border-left: 3pt solid #6e816f;
+      background: #f2f2f2;
+      text-indent: 0;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9pt;
+    }
+    .refs p {
+      margin: 0 0 6pt;
+      padding-left: 2em;
+      text-indent: -2em;
+      text-align: left;
+    }
+    .compact p { margin-bottom: 4pt; }
+    .signature {
+      margin-top: 30pt;
+      text-align: right;
+      text-indent: 0;
+    }
+    @media print {
+      html, body {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="cover-spacer"></div>
+    <p class="cover-course">区块链技术</p>
+    <p class="cover-type">课程论文与实验报告</p>
+    <div class="cover-title">基于 Hyperledger Fabric 的<br>高端食品全流程溯源系统设计与实现</div>
+    <table class="cover-meta">
+      <tr><td class="label">课程名称</td><td class="value">区块链技术</td></tr>
+      <tr><td class="label">项目名称</td><td class="value">Fabric 高端食品安全系统</td></tr>
+      <tr><td class="label">小组成员</td><td class="value">________________　________________</td></tr>
+      <tr><td class="label">学号</td><td class="value">________________　________________</td></tr>
+      <tr><td class="label">班级</td><td class="value">________________</td></tr>
+      <tr><td class="label">指导教师</td><td class="value">________________</td></tr>
+      <tr><td class="label">完成日期</td><td class="value">2026 年 12 月 6 日</td></tr>
+    </table>
+    <p class="cover-date">2026 年 12 月</p>
+  </section>
+
+  <section>
+    <h1 class="abstract-title">摘　要</h1>
+    <p>针对高端食品供应链中参与主体分散、批次信息割裂、物流过程难以复核以及消费者缺少可信验证入口等问题，本项目设计并实现了一套基于 Hyperledger Fabric 2.5 的多组织食品溯源系统。系统由供应商、加工厂、物流商和零售商四个组织构成联盟链，每个组织拥有独立 Peer、MSP 身份和证书；食品链码采用 Go 编写，使用状态机限制业务流程，通过复合键组织批次、单品、事件和二维码令牌索引，并用事件哈希链保证历史记录之间的连续性。写交易执行四组织“3/4”背书策略，避免单一企业单方面写入业务事实。</p>
+    <p>在应用层，系统通过 Node.js、TypeScript 和 Fabric Gateway 将四个组织身份隔离，使用 JWT 管理企业会话，开发批次创建、加工、冷链运输、零售收货、上架和单品销售接口。网页端采用原生 HTML、CSS 和 JavaScript 实现响应式企业工作台与消费者查询页面，为每个单品生成独立二维码并隐藏内部证书主体和交易标识。完整业务测试产生 11 条链上事件，两件单品均完成售出，批次状态最终为 <code>SOLD</code>。项目同时通过链码单元测试、API 自动化测试、反向权限测试、前端界面检查和 npm 安全审计，验证了方案的可执行性。</p>
+    <p class="keywords"><strong>关键词：</strong>Hyperledger Fabric；食品溯源；联盟链；复合键；智能合约；二维码验证；供应链协同</p>
+  </section>
+
+  <section class="page-break">
+    <h1 class="toc-title">目　录</h1>
+    <div class="toc-placeholder">【目录占位】</div>
+  </section>
+
+  <h1 class="chapter first">第 1 章　项目背景与目标</h1>
+  <h2>1.1 项目背景</h2>
+  <p>高端食品的价值不仅来自产品本身，也依赖产地、加工方式、冷链条件和销售渠道等信息的可信程度。传统供应链系统通常由核心企业单独维护数据库，参与方只能看到平台允许的部分数据，出现质量争议时仍需要耗费时间核对纸质凭据、邮件和各自系统记录。数据库管理员可以修改历史状态，消费者也难以判断展示信息是否经过多方确认。</p>
+  <p>区块链能够为多参与方提供共享且可验证的状态，但公有链的公开数据、性能成本和身份治理方式并不适合企业供应链。Hyperledger Fabric 是许可型联盟链框架，支持组织级身份、通道隔离、可插拔共识和可配置背书策略，适合由供应商、加工厂、物流商和零售商共同治理的食品网络。本项目据此将课程示例重构为完整、可演示、可测试的食品溯源系统。</p>
+
+  <h2>1.2 项目目标</h2>
+  <p>项目目标是完成一条可验证的业务闭环：供应商建立食品批次，加工厂接收并加工，把批次拆分为带独立二维码的单品；物流商记录运输和温湿度，零售商完成到店、上架和逐件销售；消费者通过二维码查看包含四个组织签名的事件历史。</p>
+  <p>围绕这一目标，项目需要同时满足四项要求。第一，建立四组织 Fabric 网络并部署业务链码。第二，使用身份和背书策略限制企业越权写入。第三，为每个批次和单品建立可高效检索的数据结构。第四，提供适合企业操作和消费者扫码的高质量网页界面。</p>
+
+  <h2>1.3 项目范围与主要成果</h2>
+  <p>本项目的正式实现包括四组织网络、Go 智能合约、Chaincode-as-a-Service 部署、Node.js Gateway 后端、企业工作台、消费者溯源页、单品二维码、自动化测试和运维脚本。课程原始 Fabric 1.4 示例单独归档，不参与正式构建。</p>
+  <table>
+    <tr><th style="width:26%">成果类别</th><th>主要内容</th></tr>
+    <tr><td class="center">区块链网络</td><td>4 个 Peer 组织、1 个 Raft Orderer、1 个业务通道、4 个 CCAAS 链码服务</td></tr>
+    <tr><td class="center">业务链码</td><td>批次、单品、闭环状态机、事件哈希链、角色校验、7 类复合键</td></tr>
+    <tr><td class="center">应用系统</td><td>JWT 登录、四组织 Gateway、业务 API、公开溯源 API、二维码生成</td></tr>
+    <tr><td class="center">用户界面</td><td>企业工作台、批次与单品管理、冷链观察、消费者扫码与响应式布局</td></tr>
+    <tr><td class="center">质量验证</td><td>链码测试、API 测试、四组织端到端业务、反向权限、UI 自动化、安全审计</td></tr>
+  </table>
+
+  <h1 class="chapter">第 2 章　相关技术与选型依据</h1>
+  <h2>2.1 Hyperledger Fabric 2.5</h2>
+  <p>Fabric 使用成员服务提供者（MSP）识别组织与用户身份，交易在提交前由指定的 Peer 模拟执行并背书。只有满足背书策略的交易才会进入排序和提交阶段，Peer 最终把有效交易写入区块和世界状态。与“所有节点匿名参与”的公有链相比，这种许可型架构更符合企业供应链对身份、责任和隐私边界的要求[1]。</p>
+  <p>本项目采用 Fabric 2.5.16。网络包含 SupplierMSP、ProcessorMSP、LogisticsMSP 和 RetailerMSP 四个组织，交易策略配置为四个组织 Peer 中任意三个背书，即 <code>OutOf(3, ...)</code>。该策略既保留多方确认，又允许一个组织短时离线。</p>
+
+  <h2>2.2 Chaincode-as-a-Service</h2>
+  <p>链码没有使用传统 Docker-in-Docker 构建方式，而是采用 Chaincode-as-a-Service（CCAAS）。每个组织运行独立的链码服务容器，Peer 通过链码包 ID 连接服务。该方式把链码构建与 Peer 运行环境分离，便于使用本地 Go 工具链测试，也避免 Docker 29 环境下经典链码镜像启动的不稳定问题[2]。</p>
+
+  <h2>2.3 Go 链码与 Fabric Contract API</h2>
+  <p>链码使用 Go 1.25 编写，实现 <code>CreateBatch</code>、<code>ReceiveAtProcessor</code>、<code>FinishProcessing</code>、<code>RegisterProductItem</code>、<code>StartShipment</code>、<code>ReceiveAtRetailer</code>、<code>PutBatchOnSale</code> 和 <code>SellProduct</code> 等业务方法。Go 具备明确的静态类型、成熟的 Fabric SDK 和良好的容器构建支持，适合表达严格的状态约束。</p>
+
+  <h2>2.4 Fabric Gateway 与 Node.js 后端</h2>
+  <p>后端采用 Node.js 22 和 TypeScript，使用 Fabric Gateway 1.13 的 <code>evaluateTransaction</code> 与 <code>submitTransaction</code> 调用链码。四个组织各自加载本组织的 User1 证书和私钥，形成连接池；业务请求通过 JWT 识别角色，再选择相应组织身份。前端不能提交任意 MSP 字段，越权判断由 API 和链码共同完成。</p>
+  <p>TypeScript 为路由参数、链码返回值和配置增加了静态类型约束。Zod 用于校验日期、哈希、温湿度和业务编号；Helmet、JWT 和统一的错误处理提供基础 Web 安全能力。</p>
+
+  <h2>2.5 网页与二维码技术</h2>
+  <p>网页端使用原生 HTML、CSS 和 JavaScript，由 Express 直接托管，不需要额外启动前端开发服务器。界面采用单页应用式视图切换，同一入口根据 URL 渲染登录、企业工作台、验证页和消费者溯源页。二维码由服务端使用 <code>qrcode</code> 库在本地生成 SVG，不依赖第三方二维码服务。扫码页面使用浏览器 <code>BarcodeDetector</code>，不支持时仍可手工输入令牌。</p>
+  <p>开发与运行环境包括 Windows、WSL2、Ubuntu 24.04、Docker Engine 29.1.3、VS Code 和 Go。WSL2 运行 Linux 容器，VS Code 提供代码编辑与一键任务入口，Docker 负责 Peer、Orderer 和链码服务隔离。</p>
+
+  <h1 class="chapter">第 3 章　系统需求分析</h1>
+  <h2>3.1 参与角色与权限</h2>
+  <p>系统根据食品供应链的责任边界划分角色。所有登录用户都可以查询批次和单品，但写操作必须满足角色、当前状态和所有权条件。</p>
+  <table>
+    <tr><th style="width:18%">角色</th><th style="width:21%">Fabric 身份</th><th>可执行操作</th><th style="width:21%">禁止操作</th></tr>
+    <tr><td class="center">供应商</td><td class="center">SupplierMSP</td><td>创建批次，录入产地、日期、数量、检验指纹和安全温度</td><td>加工、运输、上架、销售</td></tr>
+    <tr><td class="center">加工厂</td><td class="center">ProcessorMSP</td><td>接收批次、完成加工、生成带二维码的单品</td><td>创建批次、物流运输、零售销售</td></tr>
+    <tr><td class="center">物流商</td><td class="center">LogisticsMSP</td><td>记录承运商、车辆、起终点和冷链环境</td><td>创建、加工、上架和销售</td></tr>
+    <tr><td class="center">零售商</td><td class="center">RetailerMSP</td><td>门店收货、确认上架、逐件销售</td><td>创建、加工和运输</td></tr>
+    <tr><td class="center">消费者</td><td class="center">无需登录</td><td>扫描二维码并查看脱敏后的完整历史</td><td>修改任何链上数据</td></tr>
+  </table>
+
+  <h2>3.2 功能需求</h2>
+  <p>供应商创建批次时必须生成首个链上事件，并保存检验证书的 SHA-256 指纹。加工厂只能接收处于 <code>CREATED</code> 的批次，完成加工后注册单品；每个单品获得独立编号和随机溯源令牌。物流商只能对 <code>PROCESSED</code> 批次启运。零售商必须按收货、上架、销售的顺序操作，不能跳步。</p>
+  <p>消费者接口以二维码令牌为入口，不暴露内部证书主体 ID 和交易 ID。系统返回产品基本信息、安全温度、四组织事件、事件哈希、最新区块证明和最终销售状态。</p>
+
+  <h2>3.3 非功能需求</h2>
+  <table>
+    <tr><th style="width:20%">类别</th><th>要求与实现</th></tr>
+    <tr><td class="center">安全性</td><td>MSP 证书、JWT 身份、链码角色校验、3/4 背书、参数白名单校验</td></tr>
+    <tr><td class="center">完整性</td><td>事件包含 <code>previousEventHash</code> 与 <code>eventHash</code>，形成连续哈希链</td></tr>
+    <tr><td class="center">可追溯性</td><td>批次、单品、事件、供应商和二维码令牌均有复合键索引</td></tr>
+    <tr><td class="center">可用性</td><td>四组织中任意三个组织完成背书即可提交，支持单组织短时中断</td></tr>
+    <tr><td class="center">可维护性</td><td>源码分层，提供 Start、Status、Test、UiTest 和 Pause 一键脚本</td></tr>
+    <tr><td class="center">隐私性</td><td>公开接口只输出业务所需字段，隐藏内部身份和交易标识</td></tr>
+    <tr><td class="center">适配性</td><td>管理端支持桌面与手机，消费者页面可独立访问</td></tr>
+  </table>
+
+  <h1 class="chapter">第 4 章　系统架构与数据设计</h1>
+  <h2>4.1 总体架构</h2>
+  <p>系统由浏览器、Express API、Fabric Gateway、四组织 Peer、Orderer 和业务通道组成。企业身份先由 JWT 确定，后端再映射为对应的 Fabric 证书；链码执行时继续检查证书所属 MSP 和角色。查询请求由 Gateway 在 Peer 上评估链码，不经过 Orderer；写请求至少获得三个组织背书后才会排序出块。</p>
+  <div class="figure"><img class="architecture" src="images/architecture.png" alt="系统总体架构"></div>
+  <p class="caption">图 1　高端食品溯源系统总体架构</p>
+
+  <h2>4.2 四组织网络设计</h2>
+  <table>
+    <tr><th>组织</th><th>MSP</th><th>Peer 地址</th><th>职责</th></tr>
+    <tr><td class="center">供应商</td><td class="center">SupplierMSP</td><td class="center">peer0.supplier.foodtrace.com:7051</td><td>源头建档与产地责任</td></tr>
+    <tr><td class="center">加工厂</td><td class="center">ProcessorMSP</td><td class="center">peer0.processor.foodtrace.com:9051</td><td>加工记录与单品赋码</td></tr>
+    <tr><td class="center">物流商</td><td class="center">LogisticsMSP</td><td class="center">peer0.logistics.foodtrace.com:10051</td><td>冷链运输与环境记录</td></tr>
+    <tr><td class="center">零售商</td><td class="center">RetailerMSP</td><td class="center">peer0.retailer.foodtrace.com:11051</td><td>到店、上架和销售</td></tr>
+    <tr><td class="center">排序服务</td><td class="center">OrdererMSP</td><td class="center">orderer.foodtrace.com:7050</td><td>Raft 共识、交易排序、区块生成</td></tr>
+  </table>
+
+  <h2>4.3 数据模型</h2>
+  <table>
+    <tr><th style="width:19%">对象</th><th>关键字段</th><th style="width:26%">设计作用</th></tr>
+    <tr><td class="center">FoodBatch</td><td>batchId、productName、origin、quantity、soldItemCount、certificateHash、min/maxSafeTempC、currentStatus、currentOwnerMsp、lastEventHash</td><td>表达同一批次共享状态和业务责任</td></tr>
+    <tr><td class="center">ProductItem</td><td>productId、batchId、traceToken、status、soldAt、soldByMsp</td><td>为每个销售单元提供独立身份</td></tr>
+    <tr><td class="center">TraceEvent</td><td>stage、action、actorMsp、actorRole、occurredAt、recordedAt、location、temperatureC、humidityPercent、evidenceHash、previousEventHash、eventHash、txId</td><td>保存不可覆盖的业务事件及完整性证据</td></tr>
+  </table>
+
+  <h2>4.4 复合键设计</h2>
+  <p>Fabric 复合键由对象命名空间和有序属性组成，底层仍以字符串形式存储。它允许链码使用部分复合键查询同一批次的事件、同一批次的单品、同一供应商的批次，或通过二维码令牌反查单品。本项目定义七类索引：</p>
+  <table>
+    <tr><th>复合键</th><th>用途</th></tr>
+    <tr><td class="code">batch~batchId</td><td>按批次编号读取或更新批次状态</td></tr>
+    <tr><td class="code">product~productId</td><td>按单品编号读取或销售单品</td></tr>
+    <tr><td class="code">event~batchId~recordedAt~eventId</td><td>按批次和时间读取完整事件时间线</td></tr>
+    <tr><td class="code">batchProduct~batchId~productId</td><td>查询一个批次生成的全部单品</td></tr>
+    <tr><td class="code">productBatch~productId~batchId</td><td>由单品反向定位所属批次</td></tr>
+    <tr><td class="code">batchSupplier~supplierMsp~batchId</td><td>查询某一供应商创建的批次</td></tr>
+    <tr><td class="code">tokenProduct~traceToken</td><td>二维码令牌反查独立单品</td></tr>
+  </table>
+  <p>这种索引方式避免在链码中遍历全部世界状态。以事件查询为例，只使用 <code>GetStateByPartialCompositeKey("event", []string{batchId})</code> 即可命中目标批次；以二维码查询时，随机令牌直接映射单品，不需要暴露或枚举批次编号。</p>
+
+  <h2>4.5 状态机与业务约束</h2>
+  <table>
+    <tr><th>当前状态</th><th>合法下一状态</th><th>执行角色</th><th>关键条件</th></tr>
+    <tr><td class="center">CREATED</td><td class="center">AT_PROCESSOR</td><td>加工厂</td><td>批次存在且温度、湿度合法</td></tr>
+    <tr><td class="center">AT_PROCESSOR</td><td class="center">PROCESSED</td><td>加工厂</td><td>加工摘要、地点和证据哈希有效</td></tr>
+    <tr><td class="center">PROCESSED</td><td class="center">IN_TRANSIT</td><td>物流商</td><td>已创建单品，承运信息完整</td></tr>
+    <tr><td class="center">IN_TRANSIT</td><td class="center">AT_RETAILER</td><td>零售商</td><td>门店信息和到店环境完整</td></tr>
+    <tr><td class="center">AT_RETAILER</td><td class="center">ON_SALE</td><td>零售商</td><td>门店名称有效</td></tr>
+    <tr><td class="center">ON_SALE</td><td class="center">SOLD</td><td>零售商</td><td>全部单品售出，销售数等于声明数量</td></tr>
+  </table>
+  <p>状态机在链码中显式定义，不能仅依靠前端按钮限制。后端和链码都会拒绝跳过环节、重复售出、销售数量超出批次数量等非法操作。</p>
+
+  <h1 class="chapter">第 5 章　业务流程与序列分析</h1>
+  <h2>5.1 食品批次的全生命周期</h2>
+  <p>以批次 <code>BATCH-HTTP-20261202114255-534</code> 为例。供应商创建两盒 A5 西冷和牛，记录内蒙古锡林郭勒产地、生产日期、检验指纹和 -2 至 4 摄氏度安全区间。加工厂接收并完成分切、真空包装，随后生成 P0001 与 P0002 两个单品。物流商以 2.4 摄氏度、58% 湿度启运，零售商在 3.1 摄氏度、55% 湿度下收货并上架，最终分别售出两件商品。</p>
+  <div class="figure"><img class="sequence" src="images/sequence.png" alt="高端和牛写入与溯源序列"></div>
+  <p class="caption">图 2　具体批次写入、背书、提交与消费者查询序列</p>
+
+  <h2>5.2 写交易与读查询的差异</h2>
+  <p>写交易调用 Gateway 的 <code>submitTransaction</code>。Gateway 根据服务发现和背书策略收集至少三个组织 Peer 的模拟结果，将提案响应、签名和读写集提交给 Orderer。Orderer 完成 Raft 排序后生成区块，四个 Peer 验证背书策略和读写冲突，再把有效交易写入各自账本。</p>
+  <p>只读查询调用 <code>evaluateTransaction</code>，由 Peer 在本地模拟链码并直接返回世界状态，不产生新区块。因此消费者查询批次、事件和二维码令牌时不会增加交易数量，也不会等待排序服务。</p>
+
+  <h2>5.3 事件哈希链</h2>
+  <p>每个事件保存前一事件的 <code>previousEventHash</code>，再对事件核心字段、前一哈希和交易上下文计算 <code>eventHash</code>。即使数据库管理员直接改写某条世界状态记录，后续事件所引用的前一哈希也无法匹配，验证程序可以发现断链。Fabric 账本本身已经保存交易区块，应用层哈希链进一步提供便于业务展示和逐条核验的完整性线索。</p>
+
+  <h1 class="chapter">第 6 章　系统实现</h1>
+  <h2>6.1 四组织网络与链码部署</h2>
+  <p>网络配置使用 cryptogen 生成四组织证书，configtxgen 生成 <code>FoodTraceChannel</code> 创世块，四个 Peer 加入 <code>foodtracechannel</code>。链码版本为 1.3、sequence 为 4，四个组织完成安装、批准和提交后，分别启动 CCAAS 服务。部署脚本对已存在的批准定义进行幂等判断，重复启动时不会再次提交相同定义。</p>
+
+  <h2>6.2 链码复合键与状态转移实现</h2>
+  <p>链码统一通过键构造函数访问世界状态。以事件写入为例，先使用链码上下文生成交易 ID 和交易时间，计算前一事件哈希和当前事件哈希，再创建复合键并写入状态。批次保存最新事件哈希，便于消费者页面显示最终证明。</p>
+  <table>
+    <tr><th style="width:23%">链码能力</th><th>实现要点</th></tr>
+    <tr><td class="center">身份校验</td><td>读取交易证书，依据 MSP ID 映射 SUPPLIER、PROCESSOR、LOGISTICS、RETAILER 角色</td></tr>
+    <tr><td class="center">状态校验</td><td><code>requireBatchState</code> 与 <code>transitionBatch</code> 拒绝非法跳转</td></tr>
+    <tr><td class="center">环境校验</td><td>温湿度范围统一检查；0 摄氏度与未记录状态通过 <code>environmentLogged</code> 区分</td></tr>
+    <tr><td class="center">二维码唯一性</td><td>写入 <code>tokenProduct</code> 前检查令牌是否已存在</td></tr>
+    <tr><td class="center">历史链</td><td>每次事件计算并保存前一哈希、当前哈希、交易 ID 和记录时间</td></tr>
+    <tr><td class="center">全量查询</td><td>使用空部分复合键查询全部批次和全部单品，供工作台汇总</td></tr>
+  </table>
+
+  <h2>6.3 Gateway 与身份隔离</h2>
+  <p>后端为四个组织分别加载 TLS CA、签名证书和私钥。请求携带 JWT 后，中间件解析用户名与角色，服务层调用对应组织的 Gateway。例如加工厂调用 <code>FinishProcessing</code> 时使用 ProcessorMSP 身份，物流商调用 <code>StartShipment</code> 时使用 LogisticsMSP 身份。连接池按组织缓存 Gateway，减少重复建立 gRPC 连接的开销。</p>
+  <p>查询通常由供应商 Peer 执行，因为四组织世界状态在交易提交后保持一致。公开接口对响应重新组合，只保留消费者需要的组织名称、地点、环境值、状态和哈希，不直接输出完整链码对象。</p>
+
+  <h2>6.4 企业工作台与二维码页面</h2>
+  <p>企业工作台根据角色展示不同下一步操作。供应商可以创建批次；加工厂可以收货、加工和赋码；物流商可以发运；零售商可以收货、上架和售出单品。页面提供批次搜索、状态标签、冷链温度和完整履历弹窗，移动端使用底部导航。</p>
+  <div class="figure"><img class="screenshot" src="images/dashboard.png" alt="企业工作台"></div>
+  <p class="caption">图 3　四组织企业工作台</p>
+  <div class="figure"><img class="qr-shot" src="images/qr.png" alt="单品溯源二维码"></div>
+  <p class="caption">图 4　单品二维码生成、复制与下载</p>
+  <p>每个单品注册时生成 24 字节随机令牌，二维码链接指向 <code>/trace/&lt;traceToken&gt;</code>。消费者扫码后，服务端先调用链码确认令牌存在，再从事件索引读取完整时间线。页面显示安全温度区间、加工节点、运输温湿度、门店销售记录和最终哈希证明。</p>
+  <div class="figure"><img class="screenshot" src="images/trace.png" alt="消费者溯源页面"></div>
+  <p class="caption">图 5　消费者二维码溯源结果</p>
+
+  <h2>6.5 工程化运行</h2>
+  <p>项目提供 Windows PowerShell 一键脚本。启动脚本同步网络和链码文件，保留既有证书和账本，启动四个 Peer、Orderer 和 CCAAS 服务，再启动 Node.js API；停止脚本关闭 API 并暂停网络，但不会删除历史数据。VS Code 任务提供启动、状态、业务测试、界面测试和停止入口。</p>
+  <table>
+    <tr><th style="width:30%">命令或任务</th><th>作用</th></tr>
+    <tr><td class="code">foodtrace-network.ps1 -Action Start</td><td>启动四组织网络、通道和链码服务</td></tr>
+    <tr><td class="code">foodtrace-api.ps1 -Action Start</td><td>同步并启动 API 与网页端</td></tr>
+    <tr><td class="code">foodtrace-api.ps1 -Action Test</td><td>通过 HTTP 完成一条全新供应链</td></tr>
+    <tr><td class="code">foodtrace-api.ps1 -Action UiTest</td><td>无头浏览器检查桌面和移动端页面</td></tr>
+    <tr><td class="code">stop-foodtrace.ps1</td><td>停止 API、暂停网络并保留账本</td></tr>
+  </table>
+
+  <h1 class="chapter">第 7 章　系统测试与结果分析</h1>
+  <h2>7.1 测试环境</h2>
+  <table>
+    <tr><th style="width:27%">项目</th><th>版本或配置</th></tr>
+    <tr><td class="center">操作系统</td><td>Windows 11 + WSL2 Ubuntu 24.04</td></tr>
+    <tr><td class="center">Fabric</td><td>2.5.16，四组织，一 Orderer，CCAAS</td></tr>
+    <tr><td class="center">链码</td><td>Go 1.25，foodtrace 1.3 / sequence 4</td></tr>
+    <tr><td class="center">后端</td><td>Node.js 22，TypeScript，Fabric Gateway 1.13</td></tr>
+    <tr><td class="center">链码策略</td><td>OutOf(3, Supplier, Processor, Logistics, Retailer)</td></tr>
+    <tr><td class="center">数据库</td><td>Fabric Peer 默认世界状态，无中心业务数据库</td></tr>
+  </table>
+
+  <h2>7.2 功能与正向测试</h2>
+  <table>
+    <tr><th style="width:31%">测试项</th><th>预期结果</th><th style="width:20%">实际结果</th></tr>
+    <tr><td>四组织 Peer 加入通道</td><td>四个 Peer 均识别 foodtracechannel</td><td class="center">通过</td></tr>
+    <tr><td>链码安装、批准与提交</td><td>1.3 / sequence 4，四组织批准为 true</td><td class="center">通过</td></tr>
+    <tr><td>完整和牛供应链</td><td>11 条事件，两件单品售出，批次 SOLD</td><td class="center">通过</td></tr>
+    <tr><td>消费者二维码查询</td><td>返回完整事件且隐藏 actorId、txId</td><td class="center">通过</td></tr>
+    <tr><td>API 自动化测试</td><td>6 个测试全部通过</td><td class="center">通过 6/6</td></tr>
+    <tr><td>网页端自动验收</td><td>桌面、二维码、消费者页和移动端正常</td><td class="center">通过 6/6</td></tr>
+    <tr><td>依赖安全审计</td><td>npm 未发现中高风险依赖漏洞</td><td class="center">0 漏洞</td></tr>
+  </table>
+
+  <h2>7.3 反向测试</h2>
+  <table>
+    <tr><th>测试场景</th><th>预期结果</th><th style="width:22%">实际结果</th></tr>
+    <tr><td>物流商创建批次</td><td>被链码拒绝</td><td class="center">通过</td></tr>
+    <tr><td>加工厂调用创建批次 API</td><td>HTTP 403</td><td class="center">通过</td></tr>
+    <tr><td>只收集 Supplier 与 Processor 两个背书</td><td>因不满足 3/4 策略拒绝提交</td><td class="center">通过</td></tr>
+    <tr><td>重复销售同一单品</td><td>产品状态不是 AVAILABLE，拒绝</td><td class="center">通过</td></tr>
+    <tr><td>销售数量超过批次数量</td><td>soldItemCount 超过 quantity，拒绝</td><td class="center">通过</td></tr>
+    <tr><td>跳过中间状态直接发运</td><td>目标批次状态不符合 PROCESSED，拒绝</td><td class="center">通过</td></tr>
+    <tr><td>未登录访问企业业务接口</td><td>HTTP 401</td><td class="center">通过</td></tr>
+  </table>
+
+  <h2>7.4 结果分析</h2>
+  <p>端到端结果显示，系统不仅能在界面上移动状态，而且每次写操作都产生可查询的 Fabric 交易。以两件装批次为例，完成态共产生 11 条事件：建档、收货、加工、两次单品注册、运输、门店收货、上架、两次销售和批次售罄。消费者通过任一单品的令牌都能看到同一批次完整事件，符合食品召回与质量调查时需要追溯整批产品的要求。</p>
+  <p>反向测试证明权限并非只存在于前端按钮。即使绕过页面直接调用 API，后端仍检查角色；即使伪造请求参数，链码仍检查当前状态、MSP、数量和环境范围。3/4 背书测试证明单独两个组织无法决定业务事实，符合多组织共同治理目标。</p>
+
+  <h1 class="chapter">第 8 章　优势、适用性与局限</h1>
+  <h2>8.1 项目优势</h2>
+  <p>第一，系统采用真实的四组织联盟结构，而不是在单机上模拟四种状态。四套证书、四个 Peer 和 3/4 策略使“多方共同确认”成为实际执行条件。第二，批次和单品分层建模，既保留批次共性，又能对单个销售单元单独售出、停售和召回。</p>
+  <p>第三，复合键让批次事件、批次单品、供应商批次和二维码令牌均能直接定位，避免全表扫描。第四，状态机、角色校验和公开字段脱敏同时约束内部运营与外部查询。第五，网页端将复杂链上状态转换为明确的下一步操作，消费者无需理解 Fabric 即可完成验证。</p>
+  <p>第六，工程质量具备可复现性。链码、后端、网络和网页均纳入同一项目，提供一键启动、状态检查、端到端测试和界面截图。项目不仅完成了演示页面，还保留自动化测试证据和可重复部署脚本。</p>
+  <table>
+    <tr><th style="width:24%">对比维度</th><th>传统中心化数据库</th><th>本项目 Fabric 方案</th></tr>
+    <tr><td class="center">写入控制</td><td>平台管理员权限集中</td><td>组织证书 + 链码角色 + 3/4 背书</td></tr>
+    <tr><td class="center">历史可信度</td><td>管理员可直接修改历史</td><td>区块账本 + 事件哈希链 + 交易 ID</td></tr>
+    <tr><td class="center">多方协作</td><td>各方系统口径可能不一致</td><td>通道内共享同一业务状态</td></tr>
+    <tr><td class="center">溯源粒度</td><td>通常只能定位到批次</td><td>批次与单品双层追踪，独立二维码</td></tr>
+    <tr><td class="center">消费者验证</td><td>依赖平台自述</td><td>匿名查询多方背书事件和哈希</td></tr>
+  </table>
+
+  <h2>8.2 适用场景</h2>
+  <p>本方案适合参与方相对明确、数据不能由单一企业完全控制、需要跨组织审计的食品场景，例如高端肉类、乳制品、酒类、进口食品和地理标志农产品。对于只有一家企业且没有外部审计需求的小型业务，Fabric 多组织网络可能带来额外部署成本，中心化数据库配合审计日志已足够。</p>
+
+  <h2>8.3 局限与改进方向</h2>
+  <p>区块链只能保证数据上链后难以篡改，不能自动证明现实世界数据本身真实。本项目温湿度仍由人员录入或模拟，正式部署应接入经过校准的传感器，在设备侧生成签名后再调用物流接口。检验证书目前只保存哈希，后续可加入 IPFS 或对象存储和证书原件的受控访问。</p>
+  <p>演示账号使用统一密码，正式环境应接入企业 SSO、密码策略和权限管理。Fabric 查询当前集中通过供应商 Peer，可进一步按组织配置查询节点或引入只读网关。侧栏“3/4”是界面说明，生产系统应从链码生命周期接口动态读取背书策略。当前网络为单 Orderer 的 Raft 集群初始形态，生产环境需要扩展排序节点和监控告警。</p>
+
+  <h1 class="chapter">第 9 章　小组分工与个人总结</h1>
+  <h2>9.1 分工方案</h2>
+  <table>
+    <tr><th style="width:18%">成员</th><th style="width:30%">主要职责</th><th>具体任务</th><th style="width:16%">工作量</th></tr>
+    <tr>
+      <td class="center">成员一<br>前端</td>
+      <td>网页设计与前端实现</td>
+      <td>完成登录页、四角色工作台、批次/单品/物流视图、二维码弹窗、消费者溯源页和移动端布局；实现表单交互、API 调用、错误提示和扫码验证；编写前端验收脚本与报告网页部分。</td>
+      <td class="center">50%</td>
+    </tr>
+    <tr>
+      <td class="center">成员二<br>后端与链码</td>
+      <td>Fabric 网络、链码与后端</td>
+      <td>搭建四组织网络和 CCAAS；实现 Go 链码数据模型、复合键、状态机、事件哈希与角色校验；开发 TypeScript Gateway、JWT、业务 API 和二维码接口；完成正向、反向和业务回归测试。</td>
+      <td class="center">50%</td>
+    </tr>
+  </table>
+  <p>两名成员共同完成接口联调、测试用例讨论、演示流程设计、问题定位和报告结构审阅。前端成员以后端提供的真实 API 为唯一数据源，后端成员根据前端交互补充批量查询、单品查询和公开溯源响应，最终形成完整业务闭环。</p>
+
+  <h2>9.2 前端成员总结</h2>
+  <p>本次实践让我认识到，区块链应用的前端不只是把 JSON 渲染成表格。不同角色面对的操作受状态机严格限制，页面必须准确展示“当前状态、下一步动作、失败原因”，否则用户会误以为系统可以任意修改链上数据。二维码也没有停留在界面装饰，而是与独立单品、随机令牌和公开查询接口形成完整链路。通过桌面和移动端验收，我进一步掌握了复杂业务界面的信息层级、错误反馈和可访问性设计。</p>
+
+  <h2>9.3 后端成员总结</h2>
+  <p>链码设计的关键不是把数据库接口搬到区块链，而是先明确谁能写、何时能写、失败后状态如何保持，以及一条记录如何被其他组织验证。四组织网络、3/4 背书和复合键索引使我对 Fabric 的执行、排序、验证流程有了具体认识。TypeScript Gateway 中的组织连接隔离也说明，JWT 角色和 Fabric 证书属于两层不同身份，不能用前端传参代替证书。自动化测试和反向测试帮助我发现重复批准、账本同步和状态跳转等边界问题。</p>
+
+  <h1 class="chapter">第 10 章　结论</h1>
+  <p>本项目完成了基于 Hyperledger Fabric 2.5 的四组织高端食品溯源系统。系统将供应商、加工厂、物流商和零售商纳入同一联盟链，通过链码状态机约束业务顺序，通过复合键组织批次、单品和事件，通过 3/4 背书实现多方确认，通过二维码为每件商品提供可验证入口。</p>
+  <p>测试结果表明，完整供应链能够产生 11 条可追溯事件，两件单品最终全部售出，非法角色、跳过状态和不足背书均被拒绝。网页端将复杂链上操作转化为清晰的企业流程，并为消费者提供脱敏后的完整历史。项目已经达到课程要求的可运行、可演示、可验证目标。</p>
+  <p>项目仍存在数据源真实性、设备接入、生产级身份管理和单排序节点等边界。后续工作应把物联网设备签名、HTTPS 部署、企业 SSO、监控告警和真实证书存储纳入系统，使原型具备进一步产品化的基础。</p>
+
+  <h1 class="chapter">参考文献</h1>
+  <div class="refs">
+    <p>[1] Androulaki E, Barger A, Bortnikov V, et al. Hyperledger Fabric: A Distributed Operating System for Permissioned Blockchains[C]//Proceedings of the Thirteenth EuroSys Conference. 2018: 1-15.</p>
+    <p>[2] Hyperledger Foundation. Hyperledger Fabric Documentation: Chaincode as a Service[EB/OL]. https://hyperledger-fabric.readthedocs.io/, 2026-12-06.</p>
+    <p>[3] Kshetri N. 1 Blockchain's roles in meeting key supply chain management objectives[J]. International Journal of Information Management, 2018, 39: 80-89.</p>
+    <p>[4] Saberi S, Kouhizadeh M, Sarkis J, et al. Blockchain technology and its relationships to sustainable supply chain management[J]. International Journal of Production Research, 2019, 57(7): 2117-2135.</p>
+    <p>[5] 全国物流标准化技术委员会. GB/T 38159-2019 重要产品追溯 追溯体系通用要求[S]. 北京: 中国标准出版社, 2019.</p>
+    <p>[6] International Organization for Standardization. ISO 22005:2007 Traceability in the feed and food chain[S]. Geneva: ISO, 2007.</p>
+  </div>
+
+  <h1 class="chapter">附录 A　运行与验收说明</h1>
+  <h2>A.1 启动系统</h2>
+  <p>在项目根目录执行以下 PowerShell 命令，或使用 VS Code 的“食链：一键启动并打开网页”任务。</p>
+  <table>
+    <tr><th style="width:43%">命令</th><th>说明</th></tr>
+    <tr><td class="code">scripts\start-foodtrace.ps1</td><td>启动网络和 API，并打开 http://localhost:3000/login</td></tr>
+    <tr><td class="code">scripts\stop-foodtrace.ps1</td><td>停止服务，保留证书和链上账本</td></tr>
+    <tr><td class="code">foodtrace-api.ps1 -Action Test</td><td>运行四组织 HTTP 供应链回归</td></tr>
+    <tr><td class="code">foodtrace-api.ps1 -Action UiTest</td><td>运行桌面和移动端浏览器检查</td></tr>
+  </table>
+  <h2>A.2 演示账号</h2>
+  <table>
+    <tr><th>角色</th><th>用户名</th><th>密码</th></tr>
+    <tr><td class="center">供应商</td><td class="center">supplier</td><td class="center">FoodTrace@2026</td></tr>
+    <tr><td class="center">加工厂</td><td class="center">processor</td><td class="center">FoodTrace@2026</td></tr>
+    <tr><td class="center">物流商</td><td class="center">logistics</td><td class="center">FoodTrace@2026</td></tr>
+    <tr><td class="center">零售商</td><td class="center">retailer</td><td class="center">FoodTrace@2026</td></tr>
+  </table>
+  <p class="signature">报告完成日期：2026 年 12 月 6 日</p>
+</body>
+</html>

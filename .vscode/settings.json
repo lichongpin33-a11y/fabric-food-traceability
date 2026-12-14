@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "**/node_modules": true,
+    "chaincode/foodtrace/vendor": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "chaincode/foodtrace/vendor": true,
+    "artifacts/ui/*.png": true
+  },
+  "files.encoding": "utf8"
+}

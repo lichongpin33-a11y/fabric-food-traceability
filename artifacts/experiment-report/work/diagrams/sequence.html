@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: 1200px 1600px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 1600px; overflow: hidden; background: #faf9f5; color: #17231d; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .canvas { padding: 42px 44px 34px; height: 100%; }
+  h1 { margin: 0 0 7px; font-family: "SimSun", "Songti SC", serif; font-size: 31px; font-weight: 600; }
+  .sub { margin: 0 0 25px; color: #6d776f; font-size: 16px; }
+  .panel { position: relative; width: 1110px; height: 1460px; margin: 0 auto; border: 1px solid #d2d6cf; background: rgba(255,255,255,.48); }
+  .actor { position: absolute; top: 18px; height: 48px; border: 1px solid #b7c0b6; border-radius: 9px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; z-index: 2; }
+  .life { position: absolute; top: 66px; bottom: 25px; width: 1px; background: #c7cdc5; }
+  .phase { position: absolute; left: 15px; width: 95px; padding: 8px 5px; border-radius: 6px; background: #e8eee9; color: #3e5849; text-align: center; font-size: 16px; font-weight: 700; z-index: 2; }
+  .msg { position: absolute; height: 2px; background: #2d6047; z-index: 1; }
+  .msg::after { position: absolute; right: -1px; top: -6px; border-left: 11px solid #2d6047; border-top: 7px solid transparent; border-bottom: 7px solid transparent; content: ""; }
+  .msg.return { background: #b28a50; }
+  .msg.return::after { border-left-color: #b28a50; }
+  .label { position: absolute; z-index: 2; max-width: 550px; padding: 3px 10px; border: 1px solid #e1e3de; border-radius: 5px; background: #faf9f5; font-size: 17px; line-height: 1.35; white-space: normal; }
+  .state { position: absolute; color: #8a6b36; font-size: 15px; font-weight: 700; }
+  .event { position: absolute; color: #68746c; font-size: 14px; }
+  .result { position: absolute; padding: 8px 12px; border: 1px solid #d9c7a2; border-radius: 7px; background: #fff9ed; color: #6e562d; font-size: 16px; }
+  .foot { position: absolute; left: 15px; right: 15px; bottom: 8px; color: #7b837c; font-size: 13px; text-align: right; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>具体批次写入与溯源查询序列</h1>
+  <p class="sub">以两件装高端和牛为例，展示四组织调用链码、3/4 背书与状态变化</p>
+  <div class="panel">
+    <div class="actor" style="left:122px;width:130px">供应商</div>
+    <div class="actor" style="left:317px;width:130px">加工厂</div>
+    <div class="actor" style="left:512px;width:130px">物流商</div>
+    <div class="actor" style="left:707px;width:130px">零售商</div>
+    <div class="actor" style="left:900px;width:120px">消费者</div>
+    <div class="actor" style="left:1020px;width:74px">Fabric</div>
+
+    <div class="life" style="left:187px"></div>
+    <div class="life" style="left:382px"></div>
+    <div class="life" style="left:577px"></div>
+    <div class="life" style="left:772px"></div>
+    <div class="life" style="left:960px"></div>
+    <div class="life" style="left:1057px"></div>
+
+    <div class="phase" style="top:113px">生产</div>
+    <div class="msg" style="left:187px;top:135px;width:870px"></div>
+    <div class="label" style="left:287px;top:92px">1. CreateBatch(产地、生产日期、证书哈希、-2~4°C)</div>
+    <div class="result" style="left:780px;top:145px">3/4 组织背书 → Orderer 出块 → 四 Peer 提交</div>
+    <div class="state" style="left:102px;top:193px">CREATED</div>
+    <div class="event" style="left:102px;top:216px">事件：CREATE_BATCH</div>
+
+    <div class="phase" style="top:286px">加工</div>
+    <div class="msg" style="left:382px;top:313px;width:675px"></div>
+    <div class="label" style="left:405px;top:270px">2. ReceiveAtProcessor(2.3°C, 62%)</div>
+    <div class="state" style="left:305px;top:334px">AT_PROCESSOR</div>
+    <div class="msg" style="left:382px;top:393px;width:675px"></div>
+    <div class="label" style="left:475px;top:350px">3. FinishProcessing(加工摘要, evidenceHash)</div>
+    <div class="state" style="left:305px;top:414px">PROCESSED</div>
+    <div class="msg" style="left:382px;top:473px;width:675px"></div>
+    <div class="label" style="left:462px;top:430px">4. RegisterProductItem × 2，生成独立 traceToken</div>
+    <div class="event" style="left:305px;top:493px">事件：REGISTER_PRODUCT × 2</div>
+
+    <div class="phase" style="top:568px">物流</div>
+    <div class="msg" style="left:577px;top:595px;width:480px"></div>
+    <div class="label" style="left:592px;top:552px">5. StartShipment(车辆、路线、2.4°C、58%)</div>
+    <div class="state" style="left:492px;top:616px">IN_TRANSIT</div>
+    <div class="event" style="left:492px;top:639px">事件：SHIP</div>
+
+    <div class="phase" style="top:718px">零售</div>
+    <div class="msg" style="left:772px;top:745px;width:285px"></div>
+    <div class="label" style="left:795px;top:702px">6. ReceiveAtRetailer(3.1°C, 55%)</div>
+    <div class="state" style="left:689px;top:766px">AT_RETAILER</div>
+    <div class="msg" style="left:772px;top:825px;width:285px"></div>
+    <div class="label" style="left:813px;top:782px">7. PutBatchOnSale</div>
+    <div class="state" style="left:689px;top:846px">ON_SALE</div>
+    <div class="msg" style="left:772px;top:910px;width:285px"></div>
+    <div class="label" style="left:807px;top:867px">8. SellProduct(P0001 / P0002)</div>
+    <div class="state" style="left:689px;top:931px">SOLD</div>
+    <div class="event" style="left:689px;top:954px">事件：SALE × 2 + BATCH_SOLD</div>
+
+    <div class="phase" style="top:1050px">查询</div>
+    <div class="msg return" style="left:960px;top:1078px;width:97px"></div>
+    <div class="label" style="left:710px;top:1035px">9. 扫码：GET /api/public/trace/:token</div>
+    <div class="msg return" style="left:1057px;top:1138px;width:97px"></div>
+    <div class="label" style="left:710px;top:1095px">10. Gateway evaluate GetProductTraceByToken</div>
+    <div class="msg return" style="left:960px;top:1198px;width:97px"></div>
+    <div class="label" style="left:710px;top:1155px">11. 返回 11 条事件、哈希与安全温度</div>
+
+    <div class="phase" style="top:1288px">审计</div>
+    <div class="msg" style="left:187px;top:1315px;width:870px"></div>
+    <div class="label" style="left:267px;top:1272px">每条事件保留 txId、recordedAt、eventHash、previousEventHash</div>
+    <div class="msg return" style="left:960px;top:1375px;width:97px"></div>
+    <div class="label" style="left:735px;top:1332px;max-width:360px">任一历史记录被修改，后续哈希链无法通过验证</div>
+
+    <div class="foot">完成态的 11 条事件：建档 1 + 加工 3 + 单品注册 2 + 运输 1 + 零售 3 + 售罄 1</div>
+  </div>
+</div>
+</body>
+</html>
